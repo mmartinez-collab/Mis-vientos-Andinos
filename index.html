@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis Vientos Andinos</title>
+<meta name="description" content="Mis vientos andinos, de Ricardo Daniel Martínez. Memorias al pie de la montaña en más de cuarenta años de minería argentina. Comprá el libro impreso.">
+<meta property="og:title" content="Mis vientos andinos · Ricardo Daniel Martínez">
+<meta property="og:description" content="Memorias al pie de la montaña en más de cuarenta años de minería argentina. Retiro en San Juan o envío a todo el país.">
+<meta property="og:image" content="front.jpg">
+<link rel="icon" href="front.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria, cálida, de memoria de montaña. IDEA: la tapa del libro hecha página.
+   PICTURE: el libro grande sobre el arena del fondo. COLOUR/TYPE: azul polvo de la tapa, arena, terracota; Inter Tight como el título.
+   LAYOUT: portada con libro y compra; pasos de pago; formulario de pedido en una columna; entrega; pie. */
+:root{color-scheme:light dark;--bg:light-dark(#f3e3d3,#1c2328);--ink:light-dark(#1f2a31,#eef1f2);--soft:light-dark(#4b5a63,#b6c3ca);--blue:light-dark(#8eaabb,#3c5566);--blueInk:light-dark(#16303f,#eef4f7);--card:light-dark(#fffaf5,#252e34);--line:light-dark(#dcc6b1,#3a464e);--acc:light-dark(#b4532a,#e58a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.nowrap{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.books{position:relative;aspect-ratio:1/1.05}
+.books img{position:absolute;width:62%;border-radius:4px;box-shadow:0 30px 50px -20px rgba(40,25,10,.45)}
+.books .b{right:2%;top:4%;transform:rotate(4deg);opacity:.95}
+.books .f{left:2%;top:8%;animation:rise .9s ease-out both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.hero h1{font-size:clamp(40px,6vw,60px);font-weight:700}
+.author{font-size:clamp(22px,2.6vw,28px);font-weight:400;margin:8px 0 18px}
+.sub{color:var(--soft);max-width:34em;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:14px;margin-bottom:24px}
+.price{font-size:clamp(30px,4vw,40px);font-weight:700;margin:0 0 4px}
+.price small{font-size:15px;font-weight:400;color:var(--soft)}
+.pend{display:inline-block;font-size:13px;color:var(--acc);margin-bottom:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.books{max-width:440px;width:100%;margin:0 auto}}
+</style>
+<header class="band">
+  <div class="wrap hero">
+    <div class="books" aria-hidden="true">
+      <img class="b" src="back.jpg" alt="">
+      <img class="f" src="front.jpg" alt="Tapa de Mis Vientos Andinos">
+    </div>
+    <div>
+      <h1>Mis vientos andinos</h1>
+      <p class="author">Ricardo Daniel Martínez</p>
+      <p class="sub">Memorias al pie de la montaña en más de cuarenta años de minería argentina.</p>
+      <div class="meta"><span>1985 – 2026</span><span>San Juan · Argentina</span><span>Libro impreso</span></div>
+      <p class="price" id="price"></p>
+      <span class="pend" id="pend"></span>
+      <div class="ctas">
+        <a class="btn" href="#comprar">Comprar el libro</a>
+        <a class="btn ghost" href="#entrega">Retiro y envíos</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.how{background:var(--blue);color:var(--blueInk)}
+.how h2{font-size:32px;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{background:rgba(255,255,255,.14);border-radius:14px;padding:20px}
+.steps b{display:block;font-size:19px;margin-bottom:6px}
+.alias{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.alias code{font:700 18px "Inter Tight",sans-serif;background:rgba(255,255,255,.85);color:#16303f;padding:8px 14px;border-radius:10px;overflow-wrap:anywhere}
+.alias button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15px "Inter Tight",sans-serif;cursor:pointer}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>Cómo comprarlo</h2>
+    <ol class="steps">
+      <li><b>1. Transferí</b>Hacé una transferencia por el total desde cualquier banco o billetera virtual al alias:
+        <div class="alias"><code>misvientosandinos</code><button type="button" data-copy="misvientosandinos">Copiar alias</button></div>
+      </li>
+      <li><b>2. Completá tu pedido</b>Indicá tu nombre, cuántos ejemplares querés y si retirás en San Juan o necesitás envío.</li>
+      <li><b>3. Mandá el comprobante</b>Envianos el pedido junto con el comprobante de la transferencia. Te confirmamos y coordinamos la entrega.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.order{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+.order h2{font-size:36px;margin-bottom:8px}
+.order .lead{color:var(--soft);margin:0 0 22px}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px "Inter Tight",sans-serif;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:500;font-size:15px;margin-bottom:6px}
+label.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font-weight:400}
+label.opt:has(input:checked){border-color:var(--acc)}
+label.opt input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--acc)}
+label.opt b{display:block}
+label.opt span{color:var(--soft);font-size:14px}
+#shipFields{display:none;gap:16px}
+#shipFields.on{display:grid}
+.sum{position:sticky;top:20px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.sum h3{font-size:20px;margin-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.line:last-of-type{border:0}
+.total{font-size:26px;font-weight:700}
+.sum .note{font-size:14px;color:var(--soft);margin:10px 0 16px}
+.sum .btn{width:100%;margin-top:10px}
+.err{color:var(--acc);font-size:14px;min-height:1.2em;margin:6px 0 0}
+.ok{font-size:14px;color:var(--soft);min-height:1.2em}
+@media(max-width:860px){.order{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="comprar">
+  <div class="wrap order">
+    <div>
+      <h2>Tu pedido</h2>
+      <p class="lead">Completá tus datos y después mandanos el pedido con el comprobante.</p>
+      <form id="f" novalidate>
+        <div class="row">
+          <label>Nombre y apellido<input id="nombre" autocomplete="name" required></label>
+          <label>Teléfono<input id="tel" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>Cantidad de ejemplares
+          <select id="cant"></select>
+        </label>
+        <fieldset>
+          <legend>Entrega</legend>
+          <label class="opt"><input type="radio" name="ent" value="retiro" checked><div><b>Retiro en San Juan</b><span>Pasás a buscarlo por nuestra oficina.</span></div></label>
+          <label class="opt"><input type="radio" name="ent" value="envio"><div><b>Envío a otra provincia o localidad</b><span>Coordinamos el envío; el costo lo paga quien compra.</span></div></label>
+        </fieldset>
+        <div id="shipFields">
+          <label>Dirección (calle, número, piso)<input id="dir" autocomplete="street-address"></label>
+          <div class="row">
+            <label>Localidad<input id="loc" autocomplete="address-level2"></label>
+            <label>Provincia<input id="prov" autocomplete="address-level1"></label>
+          </div>
+          <label>Código postal<input id="cp" autocomplete="postal-code" inputmode="numeric"></label>
+        </div>
+        <label>Comentarios (opcional)<textarea id="com" placeholder="Por ejemplo: dedicatoria, horario para retirar…"></textarea></label>
+      </form>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <h3>Resumen</h3>
+      <div class="line"><span id="sCant">1 ejemplar</span><span class="nowrap" id="sSub"></span></div>
+      <div class="line"><span>Entrega</span><span id="sEnt">Retiro en San Juan</span></div>
+      <div class="line"><span>Total a transferir</span><span class="total nowrap" id="sTot"></span></div>
+      <p class="note" id="sNote">Transferí al alias <b>misvientosandinos</b>.</p>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <button class="btn ghost" id="cp2" type="button">Copiar pedido</button>
+      <p class="err" id="err"></p>
+      <p class="ok" id="ok"></p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.del{background:var(--card);border-top:1px solid var(--line)}
+.del h2{font-size:32px;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cols h3{font-size:20px;margin-bottom:8px}
+.cols p{margin:0 0 6px;color:var(--soft)}
+.cols strong{color:var(--ink)}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+</style>
+<section class="band del" id="entrega">
+  <div class="wrap">
+    <h2>Retiro y envíos</h2>
+    <div class="cols">
+      <div>
+        <h3>Si sos de San Juan</h3>
+        <p>Retirás el libro en nuestra oficina, una vez confirmada la transferencia.</p>
+        <p><strong>Dirección:</strong> <span id="ofi"></span></p>
+        <p><strong>Horario:</strong> <span id="hor"></span></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5492644196351" target="_blank" rel="noopener" style="color:inherit">264 419-6351</a></p>
+      </div>
+      <div>
+        <h3>Si sos de otro lugar</h3>
+        <p>Coordinamos el envío con vos por WhatsApp al 264 419-6351. El costo del envío lo paga quien compra y se abona aparte.</p>
+        <p>Despachamos el libro cuando confirmamos el pago.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>Mis vientos andinos · Ricardo Daniel Martínez · San Juan, Argentina</footer>
+
+<script>
+{
+/* === Datos para completar === */
+const CONFIG = {
+  precio: 76000,
+  whatsapp: '5492644196351',
+  oficina: 'Av. Córdoba 1663 oeste, San Juan, Argentina',
+  horario: 'Lunes a jueves de 9 a 18 h · Viernes de 9 a 17 h'
+};
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + n.toLocaleString('es-AR');
+$('price').innerHTML = CONFIG.precio ? fmt(CONFIG.precio) + ' <small>por ejemplar</small>' : '';
+$('pend').textContent = CONFIG.precio ? '' : 'Precio a confirmar';
+$('ofi').textContent = CONFIG.oficina || 'a confirmar';
+$('hor').textContent = CONFIG.horario || 'a confirmar';
+$('cant').innerHTML = Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+
+const val = id => $(id).value.trim();
+const ent = () => document.querySelector('input[name=ent]:checked').value;
+
+function pedido(){
+  const c = +$('cant').value, e = ent();
+  const L = ['Hola! Quiero comprar "Mis vientos andinos".',
+    `Nombre: ${val('nombre')}`, `Teléfono: ${val('tel')}`,
+    `Cantidad: ${c}`];
+  if (CONFIG.precio) L.push(`Total transferido: ${fmt(c*CONFIG.precio)}`);
+  if (e === 'retiro') L.push('Entrega: retiro en la oficina de San Juan');
+  else L.push('Entrega: envío (costo a mi cargo)', `Dirección: ${val('dir')}, ${val('loc')}, ${val('prov')} (CP ${val('cp')})`);
+  if (val('com')) L.push(`Comentarios: ${val('com')}`);
+  L.push('Te adjunto el comprobante de la transferencia.');
+  return L.join('\n');
+}
+function faltan(){
+  const need = ['nombre','tel'].concat(ent()==='envio' ? ['dir','loc','prov','cp'] : []);
+  return need.filter(id => !val(id));
+}
+function update(){
+  const c = +$('cant').value, e = ent();
+  $('shipFields').classList.toggle('on', e === 'envio');
+  $('sCant').textContent = c + (c === 1 ? ' ejemplar' : ' ejemplares');
+  $('sSub').textContent = CONFIG.precio ? fmt(c*CONFIG.precio) : 'a confirmar';
+  $('sEnt').textContent = e === 'retiro' ? 'Retiro en San Juan' : 'Envío (aparte)';
+  $('sTot').textContent = CONFIG.precio ? fmt(c*CONFIG.precio) : 'a confirmar';
+  $('sNote').innerHTML = 'Transferí al alias <b>misvientosandinos</b>' + (e === 'envio' ? '. El envío se coordina y se paga aparte.' : '.');
+  const num = CONFIG.whatsapp.replace(/\D/g,'');
+  $('wa').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(pedido());
+  $('err').textContent = '';
+}
+$('f').addEventListener('input', update);
+$('f').addEventListener('change', update);
+$('f').addEventListener('submit', ev => ev.preventDefault());
+
+$('wa').addEventListener('click', ev => {
+  const f = faltan();
+  if (f.length){ ev.preventDefault(); $('err').textContent = 'Completá tus datos antes de enviar el pedido.'; $(f[0]).focus(); }
+});
+async function copiar(txt, okMsg){
+  try { await navigator.clipboard.writeText(txt); $('ok').textContent = okMsg; }
+  catch(e){ $('ok').textContent = 'No se pudo copiar automáticamente.'; }
+  setTimeout(()=>{$('ok').textContent=''}, 3000);
+}
+$('cp2').addEventListener('click', () => {
+  const f = faltan();
+  if (f.length){ $('err').textContent = 'Completá tus datos antes de copiar el pedido.'; $(f[0]).focus(); return; }
+  copiar(pedido(), 'Pedido copiado. Pegalo en el mensaje junto con el comprobante.');
+});
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '¡Copiado!'; }
+  catch(e){ b.textContent = 'Copialo a mano'; }
+  setTimeout(()=>{ b.textContent = 'Copiar alias'; }, 2000);
+}));
+update();
+}
+</script>
+</body>
+</html>
