@@ -161,7 +161,6 @@ label.opt span{color:var(--soft);font-size:14px}
       <div class="line"><span id="sTotL">Total a transferir</span><span class="total nowrap" id="sTot"></span></div>
       <p class="note" id="sNote">Transferí al alias <b>misvientosandinos</b>.</p>
       <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-      <button class="btn ghost" id="cp2" type="button">Copiar pedido</button>
       <p class="err" id="err"></p>
       <p class="ok" id="ok"></p>
     </aside>
@@ -265,16 +264,6 @@ $('f').addEventListener('submit', ev => ev.preventDefault());
 $('wa').addEventListener('click', ev => {
   const f = faltan();
   if (f.length){ ev.preventDefault(); $('err').textContent = 'Completá tus datos y la cantidad antes de enviar el pedido.'; $(f[0]).focus(); }
-});
-async function copiar(txt, okMsg){
-  try { await navigator.clipboard.writeText(txt); $('ok').textContent = okMsg; }
-  catch(e){ $('ok').textContent = 'No se pudo copiar automáticamente.'; }
-  setTimeout(()=>{$('ok').textContent=''}, 3000);
-}
-$('cp2').addEventListener('click', () => {
-  const f = faltan();
-  if (f.length){ $('err').textContent = 'Completá tus datos y la cantidad antes de copiar el pedido.'; $(f[0]).focus(); return; }
-  copiar(pedido(), 'Pedido copiado. Pegalo en el mensaje junto con el comprobante.');
 });
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '¡Copiado!'; }
