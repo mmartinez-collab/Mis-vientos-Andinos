@@ -78,18 +78,20 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .alias{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .alias code{font:700 18px "Inter Tight",sans-serif;background:rgba(255,255,255,.85);color:#16303f;padding:8px 14px;border-radius:10px;overflow-wrap:anywhere}
 .alias button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15px "Inter Tight",sans-serif;cursor:pointer}
+.shipnote{margin:20px 0 0;background:rgba(255,255,255,.14);border-radius:14px;padding:16px 20px}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band how">
   <div class="wrap">
     <h2>Cómo comprarlo</h2>
     <ol class="steps">
-      <li><b>1. Transferí</b>Hacé una transferencia por el total desde cualquier banco o billetera virtual al alias:
+      <li><b>1. Transferí</b>Si retirás en San Juan, hacé una transferencia por el total desde cualquier banco o billetera virtual al alias:
         <div class="alias"><code>misvientosandinos</code><button type="button" data-copy="misvientosandinos">Copiar alias</button></div>
       </li>
       <li><b>2. Completá tu pedido</b>Indicá tu nombre, cuántos ejemplares querés y si retirás en San Juan o necesitás envío.</li>
       <li><b>3. Mandá el comprobante</b>Envianos el pedido junto con el comprobante de la transferencia. Te confirmamos y coordinamos la entrega.</li>
     </ol>
+    <p class="shipnote"><b>¿Necesitás envío a otra provincia o localidad?</b> No transfieras todavía: mandanos tu pedido por WhatsApp, te pasamos el costo del envío y, si estás de acuerdo, transferís el libro y el envío juntos.</p>
   </div>
 </section>
 
@@ -134,12 +136,12 @@ label.opt span{color:var(--soft);font-size:14px}
           <label>Teléfono<input id="tel" type="tel" autocomplete="tel" required></label>
         </div>
         <label>Cantidad de ejemplares
-          <select id="cant"></select>
+          <input id="cant" type="number" inputmode="numeric" min="1" step="1" value="1" required>
         </label>
         <fieldset>
           <legend>Entrega</legend>
           <label class="opt"><input type="radio" name="ent" value="retiro" checked><div><b>Retiro en San Juan</b><span>Pasás a buscarlo por nuestra oficina.</span></div></label>
-          <label class="opt"><input type="radio" name="ent" value="envio"><div><b>Envío a otra provincia o localidad</b><span>Coordinamos el envío; el costo lo paga quien compra.</span></div></label>
+          <label class="opt"><input type="radio" name="ent" value="envio"><div><b>Envío a otra provincia o localidad</b><span>Primero nos escribís por WhatsApp, te pasamos el costo del envío y después pagás libro y envío juntos.</span></div></label>
         </fieldset>
         <div id="shipFields">
           <label>Dirección (calle, número, piso)<input id="dir" autocomplete="street-address"></label>
@@ -156,7 +158,7 @@ label.opt span{color:var(--soft);font-size:14px}
       <h3>Resumen</h3>
       <div class="line"><span id="sCant">1 ejemplar</span><span class="nowrap" id="sSub"></span></div>
       <div class="line"><span>Entrega</span><span id="sEnt">Retiro en San Juan</span></div>
-      <div class="line"><span>Total a transferir</span><span class="total nowrap" id="sTot"></span></div>
+      <div class="line"><span id="sTotL">Total a transferir</span><span class="total nowrap" id="sTot"></span></div>
       <p class="note" id="sNote">Transferí al alias <b>misvientosandinos</b>.</p>
       <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
       <button class="btn ghost" id="cp2" type="button">Copiar pedido</button>
@@ -189,8 +191,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
       </div>
       <div>
         <h3>Si sos de otro lugar</h3>
-        <p>Coordinamos el envío con vos por WhatsApp al 264 419-6351. El costo del envío lo paga quien compra y se abona aparte.</p>
-        <p>Despachamos el libro cuando confirmamos el pago.</p>
+        <p>Escribinos primero por WhatsApp al 264 419-6351 con tu pedido y tu dirección. Te pasamos el costo del envío, que lo paga quien compra.</p>
+        <p>Si estás de acuerdo, transferís el libro y el envío juntos al alias <b>misvientosandinos</b>, nos mandás el comprobante y despachamos el libro.</p>
       </div>
     </div>
   </div>
@@ -212,35 +214,46 @@ $('price').innerHTML = CONFIG.precio ? fmt(CONFIG.precio) + ' <small>por ejempla
 $('pend').textContent = CONFIG.precio ? '' : 'Precio a confirmar';
 $('ofi').textContent = CONFIG.oficina || 'a confirmar';
 $('hor').textContent = CONFIG.horario || 'a confirmar';
-$('cant').innerHTML = Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+const cantidad = () => { const n = parseInt($('cant').value, 10); return n > 0 ? n : 0; };
 
 const val = id => $(id).value.trim();
 const ent = () => document.querySelector('input[name=ent]:checked').value;
 
 function pedido(){
-  const c = +$('cant').value, e = ent();
+  const c = cantidad(), e = ent();
   const L = ['Hola! Quiero comprar "Mis vientos andinos".',
     `Nombre: ${val('nombre')}`, `Teléfono: ${val('tel')}`,
     `Cantidad: ${c}`];
-  if (CONFIG.precio) L.push(`Total transferido: ${fmt(c*CONFIG.precio)}`);
-  if (e === 'retiro') L.push('Entrega: retiro en la oficina de San Juan');
-  else L.push('Entrega: envío (costo a mi cargo)', `Dirección: ${val('dir')}, ${val('loc')}, ${val('prov')} (CP ${val('cp')})`);
+  if (e === 'retiro') {
+    if (CONFIG.precio) L.push(`Total transferido: ${fmt(c*CONFIG.precio)}`);
+    L.push('Entrega: retiro en la oficina de San Juan');
+  } else {
+    if (CONFIG.precio) L.push(`Libros: ${fmt(c*CONFIG.precio)}`);
+    L.push('Entrega: envío (costo a mi cargo)', `Dirección: ${val('dir')}, ${val('loc')}, ${val('prov')} (CP ${val('cp')})`);
+  }
   if (val('com')) L.push(`Comentarios: ${val('com')}`);
-  L.push('Te adjunto el comprobante de la transferencia.');
+  L.push(e === 'retiro' ? 'Te adjunto el comprobante de la transferencia.' : '¿Me pasan el costo del envío? Si estoy de acuerdo, transfiero el libro y el envío juntos.');
   return L.join('\n');
 }
 function faltan(){
   const need = ['nombre','tel'].concat(ent()==='envio' ? ['dir','loc','prov','cp'] : []);
-  return need.filter(id => !val(id));
+  const f = need.filter(id => !val(id));
+  if (!cantidad()) f.unshift('cant');
+  return f;
 }
 function update(){
-  const c = +$('cant').value, e = ent();
+  const c = cantidad(), e = ent();
   $('shipFields').classList.toggle('on', e === 'envio');
-  $('sCant').textContent = c + (c === 1 ? ' ejemplar' : ' ejemplares');
+  $('sCant').textContent = c ? c + (c === 1 ? ' ejemplar' : ' ejemplares') : 'Cantidad';
   $('sSub').textContent = CONFIG.precio ? fmt(c*CONFIG.precio) : 'a confirmar';
-  $('sEnt').textContent = e === 'retiro' ? 'Retiro en San Juan' : 'Envío (aparte)';
-  $('sTot').textContent = CONFIG.precio ? fmt(c*CONFIG.precio) : 'a confirmar';
-  $('sNote').innerHTML = 'Transferí al alias <b>misvientosandinos</b>' + (e === 'envio' ? '. El envío se coordina y se paga aparte.' : '.');
+  if (!c) $('sSub').textContent = '—';
+  $('sEnt').textContent = e === 'retiro' ? 'Retiro en San Juan' : 'Envío: a cotizar';
+  $('sTotL').textContent = e === 'retiro' ? 'Total a transferir' : 'Libros (sin envío)';
+  $('sTot').textContent = c ? fmt(c*CONFIG.precio) : '—';
+  $('sNote').innerHTML = e === 'retiro'
+    ? 'Transferí al alias <b>misvientosandinos</b> y mandanos el comprobante.'
+    : '<b>No transfieras todavía.</b> Mandanos el pedido, te pasamos el costo del envío y después transferís libro y envío juntos.';
+  $('wa').textContent = e === 'retiro' ? 'Enviar pedido y comprobante por WhatsApp' : 'Consultar envío por WhatsApp';
   const num = CONFIG.whatsapp.replace(/\D/g,'');
   $('wa').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(pedido());
   $('err').textContent = '';
@@ -251,7 +264,7 @@ $('f').addEventListener('submit', ev => ev.preventDefault());
 
 $('wa').addEventListener('click', ev => {
   const f = faltan();
-  if (f.length){ ev.preventDefault(); $('err').textContent = 'Completá tus datos antes de enviar el pedido.'; $(f[0]).focus(); }
+  if (f.length){ ev.preventDefault(); $('err').textContent = 'Completá tus datos y la cantidad antes de enviar el pedido.'; $(f[0]).focus(); }
 });
 async function copiar(txt, okMsg){
   try { await navigator.clipboard.writeText(txt); $('ok').textContent = okMsg; }
@@ -260,7 +273,7 @@ async function copiar(txt, okMsg){
 }
 $('cp2').addEventListener('click', () => {
   const f = faltan();
-  if (f.length){ $('err').textContent = 'Completá tus datos antes de copiar el pedido.'; $(f[0]).focus(); return; }
+  if (f.length){ $('err').textContent = 'Completá tus datos y la cantidad antes de copiar el pedido.'; $(f[0]).focus(); return; }
   copiar(pedido(), 'Pedido copiado. Pegalo en el mensaje junto con el comprobante.');
 });
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
